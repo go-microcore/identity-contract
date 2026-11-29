@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package microcore.identity.common.v1;
+option go_package = "go.microcore.dev/identity-contract/gen/microcore/identity/common/v1;identitycommonv1";
+
+import "microcore/registry/common/control/v1/annotations.proto";
+
+option (microcore.registry.common.control.v1.routing_prefix) = {
+  http: "/identity/v1",
+  grpc: "/microcore.identity.service.v1",
+};

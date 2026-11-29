@@ -1,0 +1,28 @@
+version: v2
+
+modules:
+  - path: proto/common
+    name: buf.build/microcorelab/identity-common
+  - path: proto/service
+    name: buf.build/microcorelab/identity-service
+
+deps:
+  - buf.build/googleapis/googleapis
+  - buf.build/gnostic/gnostic
+  - buf.build/microcorelab/registry-control-common:v1.0.0
+  - buf.build/microcorelab/registry-common:v1.0.0
+  - buf.build/microcorelab/auth-common:v1.0.0
+
+lint:
+  use:
+    - STANDARD
+  except:
+    - RPC_REQUEST_RESPONSE_UNIQUE
+    - RPC_RESPONSE_STANDARD_NAME
+    - ENUM_VALUE_PREFIX
+  rpc_allow_google_protobuf_empty_responses: true
+  rpc_allow_google_protobuf_empty_requests: true
+
+breaking:
+  use:
+    - FILE

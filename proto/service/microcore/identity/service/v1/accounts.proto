@@ -1,0 +1,814 @@
+syntax = "proto3";
+
+package microcore.identity.service.v1;
+option go_package = "go.microcore.dev/identity-contract/gen/microcore/identity/service/v1;identityservicev1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/registry/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service AccountsService {
+  option (microcore.registry.common.v1.namespace) = "Accounts";
+
+  // Accounts
+
+  rpc GetAccount (google.protobuf.Empty) returns (GetAccountResponse) {
+    option (microcore.registry.common.v1.resource) = "Account";
+    option (microcore.registry.common.v1.action) = "Get";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      get: "/identity/v1/accounts"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Get account"
+    };
+  }
+
+  rpc GetAccountHistory (GetAccountHistoryRequest) returns (GetAccountHistoryResponse) {
+    option (microcore.registry.common.v1.resource) = "History";
+    option (microcore.registry.common.v1.action) = "Get";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/{id}/history"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Get account history"
+    };
+  }
+
+  rpc CreateAccount (CreateAccountRequest) returns (CreateAccountResponse) {
+    option (microcore.registry.common.v1.resource) = "Account";
+    option (microcore.registry.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create account"
+    };
+  }
+
+  rpc UpdateAccount (UpdateAccountRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Account";
+    option (microcore.registry.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/identity/v1/accounts/{id}"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update account"
+    };
+  }
+
+  rpc SearchAccounts (SearchAccountsRequest) returns (SearchAccountsResponse) {
+    option (microcore.registry.common.v1.resource) = "Account";
+    option (microcore.registry.common.v1.action) = "Search";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/search"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Search accounts"
+    };
+  }
+
+  rpc DeleteAccount (DeleteAccountRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Account";
+    option (microcore.registry.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/accounts/{id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete account"
+    };
+  }
+
+  rpc SetAccountPassword (SetAccountPasswordRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Account";
+    option (microcore.registry.common.v1.action) = "SetPassword";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/{id}/password"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Set account password"
+    };
+  }
+
+  rpc NotifyAccount (NotifyAccountRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Account";
+    option (microcore.registry.common.v1.action) = "Notify";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/{id}/notify"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Notify account"
+    };
+  }
+
+  // Channels
+
+  rpc CreateEmailChannel (CreateEmailChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "EmailChannel";
+    option (microcore.registry.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/{id}/channels/email"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create account email channel"
+    };
+  }
+
+  rpc UpdateEmailChannel (UpdateEmailChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "EmailChannel";
+    option (microcore.registry.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/identity/v1/accounts/{id}/channels/email"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update account email channel"
+    };
+  }
+
+  rpc DeleteEmailChannel (DeleteEmailChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "EmailChannel";
+    option (microcore.registry.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/accounts/{id}/channels/email"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete account email channel"
+    };
+  }
+
+  rpc CreateTelegramChannel (CreateTelegramChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "TelegramChannel";
+    option (microcore.registry.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/{id}/channels/telegram"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create account telegram channel"
+    };
+  }
+
+  rpc UpdateTelegramChannel (UpdateTelegramChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "TelegramChannel";
+    option (microcore.registry.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/identity/v1/accounts/{id}/channels/telegram"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update account telegram channel"
+    };
+  }
+
+  rpc DeleteTelegramChannel (DeleteTelegramChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "TelegramChannel";
+    option (microcore.registry.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/accounts/{id}/channels/telegram"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete account telegram channel"
+    };
+  }
+
+  // MFA
+
+  rpc CreateMFAAuthenticator (CreateMFAAuthenticatorRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "MFAAuthenticator";
+    option (microcore.registry.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/{id}/mfa/authenticator"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create account authenticator MFA"
+    };
+  }
+
+  rpc UpdateMFAAuthenticator (UpdateMFAAuthenticatorRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "MFAAuthenticator";
+    option (microcore.registry.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/identity/v1/accounts/{id}/mfa/authenticator"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update account authenticator MFA"
+    };
+  }
+
+  rpc DeleteMFAAuthenticator (DeleteMFAAuthenticatorRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "MFAAuthenticator";
+    option (microcore.registry.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/accounts/{id}/mfa/authenticator"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete account authenticator MFA"
+    };
+  }
+
+  rpc CreateMFAEmail (CreateMFAEmailRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "MFAEmail";
+    option (microcore.registry.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/{id}/mfa/email"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create account email MFA"
+    };
+  }
+
+  rpc DeleteMFAEmail (DeleteMFAEmailRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "MFAEmail";
+    option (microcore.registry.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/accounts/{id}/mfa/email"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete account email MFA"
+    };
+  }
+
+  rpc CreateMFATelegram (CreateMFATelegramRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "MFATelegram";
+    option (microcore.registry.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/accounts/{id}/mfa/telegram"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create account telegram MFA"
+    };
+  }
+
+  rpc DeleteMFATelegram (DeleteMFATelegramRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "MFATelegram";
+    option (microcore.registry.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/accounts/{id}/mfa/telegram"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete account telegram MFA"
+    };
+  }
+}
+
+enum AccountStatus {
+  ACCOUNT_STATUS_UNSPECIFIED = 0;
+  ACCOUNT_STATUS_ACTIVE = 1;
+  ACCOUNT_STATUS_INACTIVE = 2;
+  ACCOUNT_STATUS_DELETED = 3;
+}
+
+enum AccountMFAMethod {
+  ACCOUNT_MFA_METHOD_UNSPECIFIED = 0;
+  ACCOUNT_MFA_METHOD_AUTHENTICATOR = 1;
+  ACCOUNT_MFA_METHOD_EMAIL = 2;
+  ACCOUNT_MFA_METHOD_TELEGRAM = 3;
+}
+
+enum AccountMFAAuthenticatorStatus {
+  ACCOUNT_MFA_AUTHENTICATOR_STATUS_UNSPECIFIED = 0;
+  ACCOUNT_MFA_AUTHENTICATOR_STATUS_PENDING = 1;
+  ACCOUNT_MFA_AUTHENTICATOR_STATUS_VERIFIED = 2;
+}
+
+message Account {
+  message Channels {
+    message Email {
+      string address = 1;
+    }
+
+    message Telegram {
+      int64 chat_id = 1;
+    }
+    
+    Email email = 1;
+    Telegram telegram = 2;
+  }
+
+  message MFA {
+    message Authenticator {
+      string secret = 1;
+      string url = 2;
+      AccountMFAAuthenticatorStatus status = 3;
+    }
+
+    message Email {
+      string address = 1;
+    }
+
+    message Telegram {
+      int64 chat_id = 1;
+    }
+    
+    Authenticator authenticator = 1;
+    Email email = 2;
+    Telegram telegram = 3;
+  }
+
+  uint64 id = 1;
+  string username = 2;
+  repeated string roles = 3;
+  AccountStatus status = 4;
+  bool is_system = 5;
+  Channels channels = 6;
+  MFA mfa = 7;
+
+  google.protobuf.Timestamp updated = 100;
+  google.protobuf.Timestamp created = 101;
+}
+
+message AccountHistory {
+  enum Status {
+    HISTORY_STATUS_UNSPECIFIED = 0;
+    HISTORY_STATUS_SUCCESS = 1;
+    HISTORY_STATUS_ERROR = 2;
+  }
+  
+  string id = 1;
+  google.protobuf.Timestamp created = 2;
+  string service = 3;
+  string namespace = 4;
+  string resource = 5;
+  string action = 6;
+  google.protobuf.Struct metadata = 7;
+  Status status = 8;
+  google.protobuf.Struct details = 9;
+  google.protobuf.Struct client = 10;
+}
+
+// Requests 
+
+message GetAccountHistoryRequest {
+  message Pagination {
+    uint32 page = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    uint32 limit = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    string sort_by = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    bool descending = 4
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Pagination pagination = 100
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message CreateAccountRequest {
+  string username = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string password = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  repeated string roles = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  AccountStatus status = 4
+    [(google.api.field_behavior) = REQUIRED];
+
+  bool is_system = 5
+    [(google.api.field_behavior) = REQUIRED];
+
+  oneof channel {
+    string email = 6;
+  }
+}
+
+message UpdateAccountRequest {
+  message Data {
+    optional string username = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    repeated string roles = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional AccountStatus status = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional bool is_system = 4
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SearchAccountsRequest {
+  message Pagination {
+    uint32 page = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    uint32 limit = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    string sort_by = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    bool descending = 4
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  repeated uint64 id = 1
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string username = 2
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string roles = 3
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated AccountStatus status = 4
+    [(google.api.field_behavior) = OPTIONAL];
+
+  optional bool is_system = 5
+    [(google.api.field_behavior) = OPTIONAL];
+
+  Pagination pagination = 100
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message DeleteAccountRequest {
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SetAccountPasswordRequest {
+  message Data {
+    string password = 1
+      [(google.api.field_behavior) = REQUIRED];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message NotifyAccountRequest {
+  message Data {
+    string template_id = 1
+      [(google.api.field_behavior) = REQUIRED];
+    
+    google.protobuf.Struct variables = 2
+      [(google.api.field_behavior) = REQUIRED];
+
+    google.protobuf.Timestamp scheduled = 3
+    [(google.api.field_behavior) = REQUIRED];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateEmailChannelRequest {
+  message Data {
+    string address = 1
+      [(google.api.field_behavior) = REQUIRED];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message UpdateEmailChannelRequest {
+  message Data {
+    optional string address = 1
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteEmailChannelRequest {
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateTelegramChannelRequest {
+  message Data {
+    int64 chat_id = 1
+      [(google.api.field_behavior) = REQUIRED];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message UpdateTelegramChannelRequest {
+  message Data {
+    optional int64 chat_id = 1
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteTelegramChannelRequest {
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateMFAAuthenticatorRequest {
+  message Data {
+    string secret = 1
+      [(google.api.field_behavior) = REQUIRED];
+
+    AccountMFAAuthenticatorStatus status = 2
+      [(google.api.field_behavior) = REQUIRED];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message UpdateMFAAuthenticatorRequest {
+  message Data {
+    optional string secret = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional AccountMFAAuthenticatorStatus status = 2
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteMFAAuthenticatorRequest {
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateMFAEmailRequest {
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteMFAEmailRequest {
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateMFATelegramRequest {
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteMFATelegramRequest {
+  uint64 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+// Responses
+
+message CreateAccountResponse {
+  Account account = 1;
+}
+
+message SearchAccountsResponse {
+  message Pagination {
+    uint32 page = 1;
+    uint32 limit = 2;
+    string sort_by = 3;
+    bool descending = 4;
+    uint64 total = 5;
+  }
+
+  repeated Account items = 1;
+  Pagination pagination = 100;
+}
+
+message GetAccountResponse {
+  Account account = 1;
+}
+
+message GetAccountHistoryResponse {
+  message Pagination {
+    uint32 page = 1;
+    uint32 limit = 2;
+    string sort_by = 3;
+    bool descending = 4;
+    uint64 total = 5;
+  }
+
+  repeated AccountHistory items = 1;
+  Pagination pagination = 100;
+}

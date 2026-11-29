@@ -1,0 +1,239 @@
+syntax = "proto3";
+
+package microcore.identity.service.v1;
+option go_package = "go.microcore.dev/identity-contract/gen/microcore/identity/service/v1;identityservicev1";
+
+import "google/protobuf/empty.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/registry/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+import "microcore/identity/service/v1/accounts.proto";
+
+service SigninService {
+  option (microcore.registry.common.v1.namespace) = "Signin";
+
+  rpc PasswordSignin (PasswordSigninRequest) returns (SigninResponse) {
+    option (microcore.registry.common.v1.resource) = "Signin";
+    option (microcore.registry.common.v1.action) = "Password";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PUBLIC
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/signin"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Signin with username and password"
+      security: {}
+    };
+  }
+
+  rpc BeginEmailSignin (BeginEmailSigninRequest) returns (BeginEmailSigninResponse) {
+    option (microcore.registry.common.v1.resource) = "SigninEmail";
+    option (microcore.registry.common.v1.action) = "Begin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PUBLIC
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/signin/email"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin signin with email"
+      security: {}
+    };
+  }
+
+  rpc CompleteEmailSignin (CompleteEmailSigninRequest) returns (SigninResponse) {
+    option (microcore.registry.common.v1.resource) = "SigninEmail";
+    option (microcore.registry.common.v1.action) = "Complete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PUBLIC
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/signin/email/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete signin with email"
+      security: {}
+    };
+  }
+
+  rpc CompleteAuthenticatorMFA (CompleteAuthenticatorMFARequest) returns (SigninResponse) {
+    option (microcore.registry.common.v1.resource) = "AuthenticatorMFA";
+    option (microcore.registry.common.v1.action) = "Complete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_NO,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/signin/mfa/authenticator/{code}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete authenticator MFA"
+    };
+  }
+
+  rpc BeginEmailMFA (google.protobuf.Empty) returns (BeginEmailMFAResponse) {
+    option (microcore.registry.common.v1.resource) = "EmailMFA";
+    option (microcore.registry.common.v1.action) = "Begin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_NO,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      get: "/identity/v1/signin/mfa/email"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin email MFA"
+    };
+  }
+
+  rpc CompleteEmailMFA (CompleteEmailMFARequest) returns (SigninResponse) {
+    option (microcore.registry.common.v1.resource) = "EmailMFA";
+    option (microcore.registry.common.v1.action) = "Complete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_NO,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/signin/mfa/email/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete email MFA"
+    };
+  }
+
+  rpc BeginTelegramMFA (google.protobuf.Empty) returns (BeginTelegramMFAResponse) {
+    option (microcore.registry.common.v1.resource) = "TelegramMFA";
+    option (microcore.registry.common.v1.action) = "Begin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_NO,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      get: "/identity/v1/signin/mfa/telegram"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin telegram MFA"
+    };
+  }
+
+  rpc CompleteTelegramMFA (CompleteTelegramMFARequest) returns (SigninResponse) {
+    option (microcore.registry.common.v1.resource) = "TelegramMFA";
+    option (microcore.registry.common.v1.action) = "Complete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_NO,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/signin/mfa/telegram/{challenge_id}"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete telegram MFA"
+    };
+  }
+}
+
+// Requests 
+
+message PasswordSigninRequest {
+  string username = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string password = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  string device = 3
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message BeginEmailSigninRequest {
+  string email = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string device = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteEmailSigninRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteAuthenticatorMFARequest {
+  string code = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteEmailMFARequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteTelegramMFARequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+// Responses
+
+message SigninResponse {
+  message MFA {
+    bool required = 1;
+    repeated AccountMFAMethod methods = 2;
+  }
+
+  message Tokens {
+    string access = 1;
+    string refresh = 2;
+  }
+
+  Tokens tokens = 1;
+  MFA mfa = 2;
+}
+
+message BeginEmailSigninResponse {
+  string challenge_id = 1;
+}
+
+message BeginEmailMFAResponse {
+  string challenge_id = 1;
+}
+
+message BeginTelegramMFAResponse {
+  string challenge_id = 1;
+}

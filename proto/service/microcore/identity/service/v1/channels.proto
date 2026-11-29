@@ -1,0 +1,331 @@
+syntax = "proto3";
+
+package microcore.identity.service.v1;
+option go_package = "go.microcore.dev/identity-contract/gen/microcore/identity/service/v1;identityservicev1";
+
+import "google/protobuf/empty.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/registry/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service ChannelsService {
+  option (microcore.registry.common.v1.namespace) = "Channels";
+
+  // Email
+
+  rpc BeginCreateEmailChannel (BeginCreateEmailChannelRequest) returns (BeginCreateEmailChannelResponse) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "CreateBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/channels/email"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin create email channel"
+    };
+  }
+
+  rpc CompleteCreateEmailChannel (CompleteCreateEmailChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "CreateComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/channels/email/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete create email channel"
+    };
+  }
+
+  rpc BeginUpdateEmailChannel (BeginUpdateEmailChannelRequest) returns (BeginUpdateEmailChannelResponse) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "UpdateBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      patch: "/identity/v1/channels/email"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin update email channel"
+    };
+  }
+
+  rpc CompleteUpdateEmailChannel (CompleteUpdateEmailChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "UpdateComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      patch: "/identity/v1/channels/email/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete update email channel"
+    };
+  }
+
+  rpc BeginDeleteEmailChannel (google.protobuf.Empty) returns (BeginDeleteEmailChannelResponse) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "DeleteBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/channels/email"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin delete email channel"
+    };
+  }
+
+  rpc CompleteDeleteEmailChannel (CompleteDeleteEmailChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "DeleteComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/channels/email/{challenge_id}"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete delete email channel"
+    };
+  }
+
+  // Telegram
+
+  rpc BeginCreateTelegramChannel (BeginCreateTelegramChannelRequest) returns (BeginCreateTelegramChannelResponse) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "CreateBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/channels/telegram"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin create telegram channel"
+    };
+  }
+
+  rpc CompleteCreateTelegramChannel (CompleteCreateTelegramChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "CreateComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/channels/telegram/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete create telegram channel"
+    };
+  }
+
+  rpc BeginUpdateTelegramChannel (BeginUpdateTelegramChannelRequest) returns (BeginUpdateTelegramChannelResponse) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "UpdateBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      patch: "/identity/v1/channels/telegram"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin update telegram channel"
+    };
+  }
+
+  rpc CompleteUpdateTelegramChannel (CompleteUpdateTelegramChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "UpdateComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      patch: "/identity/v1/channels/telegram/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete update telegram channel"
+    };
+  }
+
+  rpc BeginDeleteTelegramChannel (google.protobuf.Empty) returns (BeginDeleteTelegramChannelResponse) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "DeleteBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/channels/telegram"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin delete telegram channel"
+    };
+  }
+
+  rpc CompleteDeleteTelegramChannel (CompleteDeleteTelegramChannelRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "DeleteComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/channels/telegram/{challenge_id}"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete delete telegram channel"
+    };
+  }
+}
+
+// Requests 
+
+message BeginCreateEmailChannelRequest {
+  string address = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteCreateEmailChannelRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message BeginUpdateEmailChannelRequest {
+  string address = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteUpdateEmailChannelRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteDeleteEmailChannelRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message BeginCreateTelegramChannelRequest {
+  int64 chat_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteCreateTelegramChannelRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message BeginUpdateTelegramChannelRequest {
+  int64 chat_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteUpdateTelegramChannelRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteDeleteTelegramChannelRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+// Responses
+
+message BeginCreateEmailChannelResponse {
+  string challenge_id = 1;
+}
+
+message BeginUpdateEmailChannelResponse {
+  string challenge_id = 1;
+}
+
+message BeginDeleteEmailChannelResponse {
+  string challenge_id = 1;
+}
+
+message BeginCreateTelegramChannelResponse {
+  string challenge_id = 1;
+}
+
+message BeginUpdateTelegramChannelResponse {
+  string challenge_id = 1;
+}
+
+message BeginDeleteTelegramChannelResponse {
+  string challenge_id = 1;
+}

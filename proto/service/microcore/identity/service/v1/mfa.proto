@@ -1,0 +1,320 @@
+syntax = "proto3";
+
+package microcore.identity.service.v1;
+option go_package = "go.microcore.dev/identity-contract/gen/microcore/identity/service/v1;identityservicev1";
+
+import "google/protobuf/empty.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/registry/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service MFAService {
+  option (microcore.registry.common.v1.namespace) = "MFA";
+
+  // Authenticator
+
+  rpc BeginCreateAuthenticator (BeginCreateAuthenticatorRequest) returns (BeginCreateAuthenticatorResponse) {
+    option (microcore.registry.common.v1.resource) = "Authenticator";
+    option (microcore.registry.common.v1.action) = "CreateBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/mfa/authenticator"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin create authenticator"
+    };
+  }
+
+  rpc CompleteCreateAuthenticator (CompleteCreateAuthenticatorRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Authenticator";
+    option (microcore.registry.common.v1.action) = "CreateComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/mfa/authenticator/{code}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete create authenticator"
+    };
+  }
+
+  rpc DeleteAuthenticator (DeleteAuthenticatorRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Authenticator";
+    option (microcore.registry.common.v1.action) = "DeleteBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/mfa/authenticator"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete authenticator"
+    };
+  }
+
+  // Email
+
+  rpc BeginCreateEmail (BeginCreateEmailRequest) returns (BeginCreateEmailResponse) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "CreateBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/mfa/email"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin create email"
+    };
+  }
+
+  rpc CompleteCreateEmail (CompleteCreateEmailRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "CreateComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/mfa/email/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete create email"
+    };
+  }
+
+  rpc BeginDeleteEmail (BeginDeleteEmailRequest) returns (BeginDeleteEmailResponse) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "DeleteBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/mfa/email"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin delete email"
+    };
+  }
+
+  rpc CompleteDeleteEmail (CompleteDeleteEmailRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Email";
+    option (microcore.registry.common.v1.action) = "DeleteComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/mfa/email/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete delete email"
+    };
+  }
+
+  // Telegram
+
+  rpc BeginCreateTelegram (BeginCreateTelegramRequest) returns (BeginCreateTelegramResponse) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "CreateBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/mfa/telegram"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin create telegram"
+    };
+  }
+
+  rpc CompleteCreateTelegram (CompleteCreateTelegramRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "CreateComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/mfa/telegram/{challenge_id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete create telegram"
+    };
+  }
+
+  rpc BeginDeleteTelegram (BeginDeleteTelegramRequest) returns (BeginDeleteTelegramResponse) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "DeleteBegin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/mfa/telegram"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin delete telegram"
+    };
+  }
+
+  rpc CompleteDeleteTelegram (CompleteDeleteTelegramRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Telegram";
+    option (microcore.registry.common.v1.action) = "DeleteComplete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      delete: "/identity/v1/mfa/telegram/{challenge_id}"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete delete telegram"
+    };
+  }
+}
+
+// Requests 
+
+message BeginCreateAuthenticatorRequest {
+  string current_password = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteCreateAuthenticatorRequest {
+  string code = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteAuthenticatorRequest {
+  string current_password = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  // Do not send the code if the factor is not verified
+  string code = 2;
+}
+
+message BeginCreateEmailRequest {
+  string current_password = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteCreateEmailRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message BeginDeleteEmailRequest {
+  string current_password = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteDeleteEmailRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message BeginCreateTelegramRequest {
+  string current_password = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteCreateTelegramRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message BeginDeleteTelegramRequest {
+  string current_password = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CompleteDeleteTelegramRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+// Responses
+
+message BeginCreateAuthenticatorResponse {
+  string secret = 1;
+  string url = 2;
+}
+
+message BeginCreateEmailResponse {
+  string challenge_id = 1;
+}
+
+message BeginDeleteEmailResponse {
+  string challenge_id = 1;
+}
+
+message BeginCreateTelegramResponse {
+  string challenge_id = 1;
+}
+
+message BeginDeleteTelegramResponse {
+  string challenge_id = 1;
+}

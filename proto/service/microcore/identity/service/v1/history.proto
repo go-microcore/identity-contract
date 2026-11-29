@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package microcore.identity.service.v1;
+option go_package = "go.microcore.dev/identity-contract/gen/microcore/identity/service/v1;identityservicev1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/registry/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service HistoryService {
+  option (microcore.registry.common.v1.namespace) = "History";
+
+  rpc GetHistory (GetHistoryRequest) returns (GetHistoryResponse) {
+    option (microcore.registry.common.v1.resource) = "History";
+    option (microcore.registry.common.v1.action) = "Get";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/history"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Get history"
+    };
+  }
+}
+
+message History {
+  enum Status {
+    HISTORY_STATUS_UNSPECIFIED = 0;
+    HISTORY_STATUS_SUCCESS = 1;
+    HISTORY_STATUS_ERROR = 2;
+  }
+  
+  string id = 1;
+  google.protobuf.Timestamp created = 2;
+  string service = 3;
+  string namespace = 4;
+  string resource = 5;
+  string action = 6;
+  google.protobuf.Struct metadata = 7;
+  Status status = 8;
+  google.protobuf.Struct details = 9;
+  google.protobuf.Struct client = 10;
+}
+
+// Requests
+
+message GetHistoryRequest {
+  message Pagination {
+    uint32 page = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    uint32 limit = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    string sort_by = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    bool descending = 4
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  Pagination pagination = 100
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+// Responses
+
+message GetHistoryResponse {
+  message Pagination {
+    uint32 page = 1;
+    uint32 limit = 2;
+    string sort_by = 3;
+    bool descending = 4;
+    uint64 total = 5;
+  }
+
+  repeated History items = 1;
+  Pagination pagination = 100;
+}

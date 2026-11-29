@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package microcore.identity.service.v1;
+option go_package = "go.microcore.dev/identity-contract/gen/microcore/identity/service/v1;identityservicev1";
+
+import "google/protobuf/empty.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/registry/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service SignupService {
+  option (microcore.registry.common.v1.namespace) = "Signup";
+
+  rpc BeginSignup (BeginSignupRequest) returns (BeginSignupResponse) {
+    option (microcore.registry.common.v1.resource) = "Signup";
+    option (microcore.registry.common.v1.action) = "Begin";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PUBLIC
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/signup"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Begin signup"
+      security: {}
+    };
+  }
+
+  rpc CompleteSignup (CompleteSignupRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.v1.resource) = "Signup";
+    option (microcore.registry.common.v1.action) = "Complete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PUBLIC
+    };
+
+    option (google.api.http) = {
+      post: "/identity/v1/signup/{challenge_id}"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Complete signup"
+      security: {}
+    };
+  }
+}
+
+// Requests 
+
+message BeginSignupRequest {
+  message Email {
+    string address = 1;
+  }
+
+  string username = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string password = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  oneof channel {
+    Email email = 3;
+  }
+}
+
+message CompleteSignupRequest {
+  string challenge_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+// Responses
+
+message BeginSignupResponse {
+  string challenge_id = 1;
+}
