@@ -1,0 +1,2146 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: Microcore Identity Service
+    description: Identity service for the Microcore platform. Manages onboarding, sign-in, passwords, MFA, channel verification, and digital identity lifecycle. Separates account state, verification, and token issuance to provide a secure, governed identity layer for distributed applications.
+    contact:
+        name: Microcore
+        url: https://microcore.dev
+        email: root@microcore.dev
+    version: 1.0.0
+servers:
+    - url: http://localhost:11100
+      description: Local development server
+paths:
+    /identity/v1/accounts:
+        get:
+            tags:
+                - AccountsService
+            summary: Get account
+            operationId: AccountsService_GetAccount
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetAccountResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - AccountsService
+            summary: Create account
+            operationId: AccountsService_CreateAccount
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateAccountRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateAccountResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/search:
+        post:
+            tags:
+                - AccountsService
+            summary: Search accounts
+            operationId: AccountsService_SearchAccounts
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SearchAccountsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SearchAccountsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}:
+        delete:
+            tags:
+                - AccountsService
+            summary: Delete account
+            operationId: AccountsService_DeleteAccount
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - AccountsService
+            summary: Update account
+            operationId: AccountsService_UpdateAccount
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateAccountRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}/channels/email:
+        post:
+            tags:
+                - AccountsService
+            summary: Create account email channel
+            operationId: AccountsService_CreateEmailChannel
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateEmailChannelRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - AccountsService
+            summary: Delete account email channel
+            operationId: AccountsService_DeleteEmailChannel
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - AccountsService
+            summary: Update account email channel
+            operationId: AccountsService_UpdateEmailChannel
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateEmailChannelRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}/channels/telegram:
+        post:
+            tags:
+                - AccountsService
+            summary: Create account telegram channel
+            operationId: AccountsService_CreateTelegramChannel
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateTelegramChannelRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - AccountsService
+            summary: Delete account telegram channel
+            operationId: AccountsService_DeleteTelegramChannel
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - AccountsService
+            summary: Update account telegram channel
+            operationId: AccountsService_UpdateTelegramChannel
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateTelegramChannelRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}/history:
+        post:
+            tags:
+                - AccountsService
+            summary: Get account history
+            operationId: AccountsService_GetAccountHistory
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GetAccountHistoryRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetAccountHistoryResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}/mfa/authenticator:
+        post:
+            tags:
+                - AccountsService
+            summary: Create account authenticator MFA
+            operationId: AccountsService_CreateMFAAuthenticator
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateMFAAuthenticatorRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - AccountsService
+            summary: Delete account authenticator MFA
+            operationId: AccountsService_DeleteMFAAuthenticator
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - AccountsService
+            summary: Update account authenticator MFA
+            operationId: AccountsService_UpdateMFAAuthenticator
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateMFAAuthenticatorRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}/mfa/email:
+        post:
+            tags:
+                - AccountsService
+            summary: Create account email MFA
+            operationId: AccountsService_CreateMFAEmail
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - AccountsService
+            summary: Delete account email MFA
+            operationId: AccountsService_DeleteMFAEmail
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}/mfa/telegram:
+        post:
+            tags:
+                - AccountsService
+            summary: Create account telegram MFA
+            operationId: AccountsService_CreateMFATelegram
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - AccountsService
+            summary: Delete account telegram MFA
+            operationId: AccountsService_DeleteMFATelegram
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}/notify:
+        post:
+            tags:
+                - AccountsService
+            summary: Notify account
+            operationId: AccountsService_NotifyAccount
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/NotifyAccountRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/accounts/{id}/password:
+        post:
+            tags:
+                - AccountsService
+            summary: Set account password
+            operationId: AccountsService_SetAccountPassword
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SetAccountPasswordRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/channels/email:
+        post:
+            tags:
+                - ChannelsService
+            summary: Begin create email channel
+            operationId: ChannelsService_BeginCreateEmailChannel
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginCreateEmailChannelRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginCreateEmailChannelResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - ChannelsService
+            summary: Begin delete email channel
+            operationId: ChannelsService_BeginDeleteEmailChannel
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginDeleteEmailChannelResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - ChannelsService
+            summary: Begin update email channel
+            operationId: ChannelsService_BeginUpdateEmailChannel
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginUpdateEmailChannelRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginUpdateEmailChannelResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/channels/email/{challengeId}:
+        post:
+            tags:
+                - ChannelsService
+            summary: Complete create email channel
+            operationId: ChannelsService_CompleteCreateEmailChannel
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - ChannelsService
+            summary: Complete delete email channel
+            operationId: ChannelsService_CompleteDeleteEmailChannel
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - ChannelsService
+            summary: Complete update email channel
+            operationId: ChannelsService_CompleteUpdateEmailChannel
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/channels/telegram:
+        post:
+            tags:
+                - ChannelsService
+            summary: Begin create telegram channel
+            operationId: ChannelsService_BeginCreateTelegramChannel
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginCreateTelegramChannelRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginCreateTelegramChannelResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - ChannelsService
+            summary: Begin delete telegram channel
+            operationId: ChannelsService_BeginDeleteTelegramChannel
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginDeleteTelegramChannelResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - ChannelsService
+            summary: Begin update telegram channel
+            operationId: ChannelsService_BeginUpdateTelegramChannel
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginUpdateTelegramChannelRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginUpdateTelegramChannelResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/channels/telegram/{challengeId}:
+        post:
+            tags:
+                - ChannelsService
+            summary: Complete create telegram channel
+            operationId: ChannelsService_CompleteCreateTelegramChannel
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - ChannelsService
+            summary: Complete delete telegram channel
+            operationId: ChannelsService_CompleteDeleteTelegramChannel
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - ChannelsService
+            summary: Complete update telegram channel
+            operationId: ChannelsService_CompleteUpdateTelegramChannel
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/history:
+        post:
+            tags:
+                - HistoryService
+            summary: Get history
+            operationId: HistoryService_GetHistory
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GetHistoryRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetHistoryResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/mfa/authenticator:
+        post:
+            tags:
+                - MFAService
+            summary: Begin create authenticator
+            operationId: MFAService_BeginCreateAuthenticator
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginCreateAuthenticatorRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginCreateAuthenticatorResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - MFAService
+            summary: Delete authenticator
+            operationId: MFAService_DeleteAuthenticator
+            parameters:
+                - name: currentPassword
+                  in: query
+                  schema:
+                    type: string
+                - name: code
+                  in: query
+                  description: Do not send the code if the factor is not verified
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/mfa/authenticator/{code}:
+        post:
+            tags:
+                - MFAService
+            summary: Complete create authenticator
+            operationId: MFAService_CompleteCreateAuthenticator
+            parameters:
+                - name: code
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/mfa/email:
+        post:
+            tags:
+                - MFAService
+            summary: Begin create email
+            operationId: MFAService_BeginCreateEmail
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginCreateEmailRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginCreateEmailResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - MFAService
+            summary: Begin delete email
+            operationId: MFAService_BeginDeleteEmail
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginDeleteEmailRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginDeleteEmailResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/mfa/email/{challengeId}:
+        post:
+            tags:
+                - MFAService
+            summary: Complete create email
+            operationId: MFAService_CompleteCreateEmail
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - MFAService
+            summary: Complete delete email
+            operationId: MFAService_CompleteDeleteEmail
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/mfa/telegram:
+        post:
+            tags:
+                - MFAService
+            summary: Begin create telegram
+            operationId: MFAService_BeginCreateTelegram
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginCreateTelegramRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginCreateTelegramResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - MFAService
+            summary: Begin delete telegram
+            operationId: MFAService_BeginDeleteTelegram
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginDeleteTelegramRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginDeleteTelegramResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/mfa/telegram/{challengeId}:
+        post:
+            tags:
+                - MFAService
+            summary: Complete create telegram
+            operationId: MFAService_CompleteCreateTelegram
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - MFAService
+            summary: Complete delete telegram
+            operationId: MFAService_CompleteDeleteTelegram
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/passwords/change:
+        post:
+            tags:
+                - PasswordsService
+            summary: Begin change password
+            operationId: PasswordsService_BeginChangePassword
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginChangePasswordRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginChangePasswordResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/passwords/change/{challengeId}:
+        post:
+            tags:
+                - PasswordsService
+            summary: Complete change password
+            operationId: PasswordsService_CompleteChangePassword
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CompleteChangePasswordRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+    /identity/v1/passwords/restore:
+        post:
+            tags:
+                - PasswordsService
+            summary: Restore password by username
+            operationId: PasswordsService_RestoreUsernamePassword
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RestoreUsernamePasswordRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RestoreUsernamePasswordResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+    /identity/v1/passwords/restore/email:
+        post:
+            tags:
+                - PasswordsService
+            summary: Restore password by email
+            operationId: PasswordsService_RestoreEmailPassword
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RestoreEmailPasswordRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RestoreEmailPasswordResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+    /identity/v1/signin:
+        post:
+            tags:
+                - SigninService
+            summary: Signin with username and password
+            operationId: SigninService_PasswordSignin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PasswordSigninRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SigninResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+    /identity/v1/signin/email:
+        post:
+            tags:
+                - SigninService
+            summary: Begin signin with email
+            operationId: SigninService_BeginEmailSignin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginEmailSigninRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginEmailSigninResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+    /identity/v1/signin/email/{challengeId}:
+        post:
+            tags:
+                - SigninService
+            summary: Complete signin with email
+            operationId: SigninService_CompleteEmailSignin
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SigninResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+    /identity/v1/signin/mfa/authenticator/{code}:
+        post:
+            tags:
+                - SigninService
+            summary: Complete authenticator MFA
+            operationId: SigninService_CompleteAuthenticatorMFA
+            parameters:
+                - name: code
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SigninResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/signin/mfa/email:
+        get:
+            tags:
+                - SigninService
+            summary: Begin email MFA
+            operationId: SigninService_BeginEmailMFA
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginEmailMFAResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/signin/mfa/email/{challengeId}:
+        post:
+            tags:
+                - SigninService
+            summary: Complete email MFA
+            operationId: SigninService_CompleteEmailMFA
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SigninResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/signin/mfa/telegram:
+        get:
+            tags:
+                - SigninService
+            summary: Begin telegram MFA
+            operationId: SigninService_BeginTelegramMFA
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginTelegramMFAResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/signin/mfa/telegram/{challengeId}:
+        post:
+            tags:
+                - SigninService
+            summary: Complete telegram MFA
+            operationId: SigninService_CompleteTelegramMFA
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SigninResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /identity/v1/signup:
+        post:
+            tags:
+                - SignupService
+            summary: Begin signup
+            operationId: SignupService_BeginSignup
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BeginSignupRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BeginSignupResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+    /identity/v1/signup/{challengeId}:
+        post:
+            tags:
+                - SignupService
+            summary: Complete signup
+            operationId: SignupService_CompleteSignup
+            parameters:
+                - name: challengeId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+components:
+    schemas:
+        Account:
+            type: object
+            properties:
+                id:
+                    type: string
+                username:
+                    type: string
+                roles:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    enum:
+                        - ACCOUNT_STATUS_UNSPECIFIED
+                        - ACCOUNT_STATUS_ACTIVE
+                        - ACCOUNT_STATUS_INACTIVE
+                        - ACCOUNT_STATUS_DELETED
+                    type: string
+                    format: enum
+                isSystem:
+                    type: boolean
+                channels:
+                    $ref: '#/components/schemas/Account_Channels'
+                mfa:
+                    $ref: '#/components/schemas/Account_MFA'
+                updated:
+                    type: string
+                    format: date-time
+                created:
+                    type: string
+                    format: date-time
+        AccountHistory:
+            type: object
+            properties:
+                id:
+                    type: string
+                created:
+                    type: string
+                    format: date-time
+                service:
+                    type: string
+                namespace:
+                    type: string
+                resource:
+                    type: string
+                action:
+                    type: string
+                metadata:
+                    type: object
+                status:
+                    enum:
+                        - HISTORY_STATUS_UNSPECIFIED
+                        - HISTORY_STATUS_SUCCESS
+                        - HISTORY_STATUS_ERROR
+                    type: string
+                    format: enum
+                details:
+                    type: object
+                client:
+                    type: object
+        Account_Channels:
+            type: object
+            properties:
+                email:
+                    $ref: '#/components/schemas/Channels_Email'
+                telegram:
+                    $ref: '#/components/schemas/Channels_Telegram'
+        Account_MFA:
+            type: object
+            properties:
+                authenticator:
+                    $ref: '#/components/schemas/MFA_Authenticator'
+                email:
+                    $ref: '#/components/schemas/MFA_Email'
+                telegram:
+                    $ref: '#/components/schemas/MFA_Telegram'
+        BeginChangePasswordRequest:
+            required:
+                - currentPassword
+            type: object
+            properties:
+                currentPassword:
+                    type: string
+        BeginChangePasswordResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginCreateAuthenticatorRequest:
+            required:
+                - currentPassword
+            type: object
+            properties:
+                currentPassword:
+                    type: string
+        BeginCreateAuthenticatorResponse:
+            type: object
+            properties:
+                secret:
+                    type: string
+                url:
+                    type: string
+        BeginCreateEmailChannelRequest:
+            required:
+                - address
+            type: object
+            properties:
+                address:
+                    type: string
+        BeginCreateEmailChannelResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginCreateEmailRequest:
+            required:
+                - currentPassword
+            type: object
+            properties:
+                currentPassword:
+                    type: string
+        BeginCreateEmailResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginCreateTelegramChannelRequest:
+            required:
+                - chatId
+            type: object
+            properties:
+                chatId:
+                    type: string
+        BeginCreateTelegramChannelResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginCreateTelegramRequest:
+            required:
+                - currentPassword
+            type: object
+            properties:
+                currentPassword:
+                    type: string
+        BeginCreateTelegramResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginDeleteEmailChannelResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginDeleteEmailRequest:
+            required:
+                - currentPassword
+            type: object
+            properties:
+                currentPassword:
+                    type: string
+        BeginDeleteEmailResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginDeleteTelegramChannelResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginDeleteTelegramRequest:
+            required:
+                - currentPassword
+            type: object
+            properties:
+                currentPassword:
+                    type: string
+        BeginDeleteTelegramResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginEmailMFAResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginEmailSigninRequest:
+            required:
+                - email
+                - device
+            type: object
+            properties:
+                email:
+                    type: string
+                device:
+                    type: string
+        BeginEmailSigninResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginSignupRequest:
+            required:
+                - username
+                - password
+            type: object
+            properties:
+                username:
+                    type: string
+                password:
+                    type: string
+                email:
+                    $ref: '#/components/schemas/BeginSignupRequest_Email'
+        BeginSignupRequest_Email:
+            type: object
+            properties:
+                address:
+                    type: string
+        BeginSignupResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginTelegramMFAResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginUpdateEmailChannelRequest:
+            required:
+                - address
+            type: object
+            properties:
+                address:
+                    type: string
+        BeginUpdateEmailChannelResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        BeginUpdateTelegramChannelRequest:
+            required:
+                - chatId
+            type: object
+            properties:
+                chatId:
+                    type: string
+        BeginUpdateTelegramChannelResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        Channels_Email:
+            type: object
+            properties:
+                address:
+                    type: string
+        Channels_Telegram:
+            type: object
+            properties:
+                chatId:
+                    type: string
+        CompleteChangePasswordRequest_Data:
+            type: object
+            properties:
+                newPassword:
+                    type: string
+        CreateAccountRequest:
+            required:
+                - username
+                - password
+                - roles
+                - status
+                - isSystem
+            type: object
+            properties:
+                username:
+                    type: string
+                password:
+                    type: string
+                roles:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    enum:
+                        - ACCOUNT_STATUS_UNSPECIFIED
+                        - ACCOUNT_STATUS_ACTIVE
+                        - ACCOUNT_STATUS_INACTIVE
+                        - ACCOUNT_STATUS_DELETED
+                    type: string
+                    format: enum
+                isSystem:
+                    type: boolean
+                email:
+                    type: string
+        CreateAccountResponse:
+            type: object
+            properties:
+                account:
+                    $ref: '#/components/schemas/Account'
+        CreateEmailChannelRequest_Data:
+            required:
+                - address
+            type: object
+            properties:
+                address:
+                    type: string
+        CreateMFAAuthenticatorRequest_Data:
+            required:
+                - secret
+                - status
+            type: object
+            properties:
+                secret:
+                    type: string
+                status:
+                    enum:
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_UNSPECIFIED
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_PENDING
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_VERIFIED
+                    type: string
+                    format: enum
+        CreateTelegramChannelRequest_Data:
+            required:
+                - chatId
+            type: object
+            properties:
+                chatId:
+                    type: string
+        GetAccountHistoryRequest:
+            required:
+                - id
+            type: object
+            properties:
+                id:
+                    type: string
+                pagination:
+                    $ref: '#/components/schemas/GetAccountHistoryRequest_Pagination'
+        GetAccountHistoryRequest_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+        GetAccountHistoryResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/AccountHistory'
+                pagination:
+                    $ref: '#/components/schemas/GetAccountHistoryResponse_Pagination'
+        GetAccountHistoryResponse_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+                total:
+                    type: string
+        GetAccountResponse:
+            type: object
+            properties:
+                account:
+                    $ref: '#/components/schemas/Account'
+        GetHistoryRequest:
+            type: object
+            properties:
+                pagination:
+                    $ref: '#/components/schemas/GetHistoryRequest_Pagination'
+        GetHistoryRequest_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+        GetHistoryResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/History'
+                pagination:
+                    $ref: '#/components/schemas/GetHistoryResponse_Pagination'
+        GetHistoryResponse_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+                total:
+                    type: string
+        GoogleProtobufAny:
+            type: object
+            properties:
+                '@type':
+                    type: string
+                    description: The type of the serialized message.
+            additionalProperties: true
+            description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+        History:
+            type: object
+            properties:
+                id:
+                    type: string
+                created:
+                    type: string
+                    format: date-time
+                service:
+                    type: string
+                namespace:
+                    type: string
+                resource:
+                    type: string
+                action:
+                    type: string
+                metadata:
+                    type: object
+                status:
+                    enum:
+                        - HISTORY_STATUS_UNSPECIFIED
+                        - HISTORY_STATUS_SUCCESS
+                        - HISTORY_STATUS_ERROR
+                    type: string
+                    format: enum
+                details:
+                    type: object
+                client:
+                    type: object
+        MFA_Authenticator:
+            type: object
+            properties:
+                secret:
+                    type: string
+                url:
+                    type: string
+                status:
+                    enum:
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_UNSPECIFIED
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_PENDING
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_VERIFIED
+                    type: string
+                    format: enum
+        MFA_Email:
+            type: object
+            properties:
+                address:
+                    type: string
+        MFA_Telegram:
+            type: object
+            properties:
+                chatId:
+                    type: string
+        NotifyAccountRequest_Data:
+            required:
+                - templateId
+                - variables
+                - scheduled
+            type: object
+            properties:
+                templateId:
+                    type: string
+                variables:
+                    type: object
+                scheduled:
+                    type: string
+                    format: date-time
+        PasswordSigninRequest:
+            required:
+                - username
+                - password
+                - device
+            type: object
+            properties:
+                username:
+                    type: string
+                password:
+                    type: string
+                device:
+                    type: string
+        RestoreEmailPasswordRequest:
+            required:
+                - email
+            type: object
+            properties:
+                email:
+                    type: string
+        RestoreEmailPasswordResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        RestoreUsernamePasswordRequest:
+            required:
+                - username
+            type: object
+            properties:
+                username:
+                    type: string
+        RestoreUsernamePasswordResponse:
+            type: object
+            properties:
+                challengeId:
+                    type: string
+        SearchAccountsRequest:
+            type: object
+            properties:
+                id:
+                    type: array
+                    items:
+                        type: string
+                username:
+                    type: array
+                    items:
+                        type: string
+                roles:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    type: array
+                    items:
+                        enum:
+                            - ACCOUNT_STATUS_UNSPECIFIED
+                            - ACCOUNT_STATUS_ACTIVE
+                            - ACCOUNT_STATUS_INACTIVE
+                            - ACCOUNT_STATUS_DELETED
+                        type: string
+                        format: enum
+                isSystem:
+                    type: boolean
+                pagination:
+                    $ref: '#/components/schemas/SearchAccountsRequest_Pagination'
+        SearchAccountsRequest_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+        SearchAccountsResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Account'
+                pagination:
+                    $ref: '#/components/schemas/SearchAccountsResponse_Pagination'
+        SearchAccountsResponse_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+                total:
+                    type: string
+        SetAccountPasswordRequest_Data:
+            required:
+                - password
+            type: object
+            properties:
+                password:
+                    type: string
+        SigninResponse:
+            type: object
+            properties:
+                tokens:
+                    $ref: '#/components/schemas/SigninResponse_Tokens'
+                mfa:
+                    $ref: '#/components/schemas/SigninResponse_MFA'
+        SigninResponse_MFA:
+            type: object
+            properties:
+                required:
+                    type: boolean
+                methods:
+                    type: array
+                    items:
+                        enum:
+                            - ACCOUNT_MFA_METHOD_UNSPECIFIED
+                            - ACCOUNT_MFA_METHOD_AUTHENTICATOR
+                            - ACCOUNT_MFA_METHOD_EMAIL
+                            - ACCOUNT_MFA_METHOD_TELEGRAM
+                        type: string
+                        format: enum
+        SigninResponse_Tokens:
+            type: object
+            properties:
+                access:
+                    type: string
+                refresh:
+                    type: string
+        Status:
+            type: object
+            properties:
+                code:
+                    type: integer
+                    description: The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
+                    format: int32
+                message:
+                    type: string
+                    description: A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.
+                details:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GoogleProtobufAny'
+                    description: A list of messages that carry the error details.  There is a common set of message types for APIs to use.
+            description: 'The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).'
+        UpdateAccountRequest_Data:
+            type: object
+            properties:
+                username:
+                    type: string
+                roles:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    enum:
+                        - ACCOUNT_STATUS_UNSPECIFIED
+                        - ACCOUNT_STATUS_ACTIVE
+                        - ACCOUNT_STATUS_INACTIVE
+                        - ACCOUNT_STATUS_DELETED
+                    type: string
+                    format: enum
+                isSystem:
+                    type: boolean
+        UpdateEmailChannelRequest_Data:
+            type: object
+            properties:
+                address:
+                    type: string
+        UpdateMFAAuthenticatorRequest_Data:
+            type: object
+            properties:
+                secret:
+                    type: string
+                status:
+                    enum:
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_UNSPECIFIED
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_PENDING
+                        - ACCOUNT_MFA_AUTHENTICATOR_STATUS_VERIFIED
+                    type: string
+                    format: enum
+        UpdateTelegramChannelRequest_Data:
+            type: object
+            properties:
+                chatId:
+                    type: string
+    securitySchemes:
+        BearerAuth:
+            type: http
+            description: JWT bearer token
+            scheme: bearer
+            bearerFormat: JWT
+security:
+    - BearerAuth: []
+tags:
+    - name: AccountsService
+    - name: ChannelsService
+    - name: HistoryService
+    - name: MFAService
+    - name: PasswordsService
+    - name: SigninService
+    - name: SignupService

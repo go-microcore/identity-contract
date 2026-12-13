@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package microcore.identity.common.v1;
+option go_package = "go.microcore.dev/identity-contract/gen/microcore/identity/common/v1;identitycommonv1";
+
+import "gnostic/openapi/v3/annotations.proto";
+
+option (gnostic.openapi.v3.document) = {
+  info: {
+    title: "Microcore Identity Service"
+    version: "1.0.0"
+    description: "Identity service for the Microcore platform. Manages onboarding, sign-in, passwords, MFA, channel verification, and digital identity lifecycle. Separates account state, verification, and token issuance to provide a secure, governed identity layer for distributed applications.";
+    contact: {
+      name: "Microcore"
+      url: "https://microcore.dev"
+      email: "root@microcore.dev"
+    }
+  }
+  servers: {
+    url: "http://localhost:11100"
+    description: "Local development server"
+  }
+  components: {
+    security_schemes: {
+      additional_properties: {
+        name: "BearerAuth"
+        value: {
+          security_scheme: {
+            type: "http"
+            scheme: "bearer"
+            bearer_format: "JWT"
+            description: "JWT bearer token"
+          }
+        }
+      }
+    }
+  }
+  security: {
+    additional_properties: {
+      name: "BearerAuth"
+      value: {}
+    }
+  }
+};
